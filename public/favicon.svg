@@ -1,18 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Fundo circular da marca em verde grama com anel turquesa da logo -->
   <circle cx="32" cy="32" r="30" fill="#27993C" />
-  <circle cx="32" cy="32" r="25.5" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.9" />
+  <circle cx="32" cy="32" r="28" stroke="#2F92A4" stroke-width="2" />
+  <circle cx="32" cy="32" r="26" fill="#FFFFFF" />
+
+  <!-- Patinhas decorativas no aro -->
+  <ellipse cx="14" cy="22" rx="1.8" ry="2.2" fill="#2F92A4" transform="rotate(-30 14 22)" />
+  <ellipse cx="50" cy="22" rx="1.8" ry="2.2" fill="#2F92A4" transform="rotate(30 50 22)" />
+  <ellipse cx="15" cy="44" rx="1.8" ry="2.2" fill="#2F92A4" transform="rotate(25 15 44)" />
+  <ellipse cx="49" cy="44" rx="1.8" ry="2.2" fill="#2F92A4" transform="rotate(-25 49 44)" />
+
+  <!-- Silhueta minimalista de contorno contínuo (Cão + Gato da logo real) -->
+  <!-- Contorno Cão -->
   <path
-    d="M17 31C20 26.5 23.5 23 26.5 20.5L28 14L31.5 18L34 13.5L36.5 20C39.5 22.5 43.5 26 46 29.5C47 31 45.5 33.5 43 33.5C40 33.5 37 32.5 34.5 32.5C32.5 32.5 31 33.5 29.5 35.5"
-    stroke="#FFFFFF"
-    stroke-width="2.1"
+    d="M23 31 C26 24 31 18 35 15 L38 9 L43 14 L46 8 L49 14 C52 17 55 21 56 25 C54 28 50 28 46 28 C41 28 37 32 34 37"
+    stroke="#2D2A29"
+    stroke-width="1.8"
     stroke-linecap="round"
     stroke-linejoin="round"
   />
+
+  <!-- Contorno Gato aninhado -->
   <path
-    d="M21 48.5C23.5 48.5 24.5 47 24.5 44.5V39.5C24.5 37 22 34.5 20.5 32.5L19.5 26.5L23.5 29.5H27L29.5 26L30 31.5"
-    stroke="#FFFFFF"
-    stroke-width="2.1"
+    d="M21 51 C24 51 26 49 26 44 V37 C26 32 23 29 20 26 L18 19 L25 24 H30 L34 20 L35 27"
+    stroke="#27993C"
+    stroke-width="1.8"
     stroke-linecap="round"
     stroke-linejoin="round"
+  />
+
+  <!-- Coraçãozinho sutil central -->
+  <path
+    d="M36 41 C36 40 37 38.5 38.5 38.5 C39.5 38.5 40 39.2 40 40 C40 41.5 37.5 43.5 36 44.5 C34.5 43.5 32 41.5 32 40 C32 39.2 32.5 38.5 33.5 38.5 C35 38.5 36 40 36 41 Z"
+    fill="#27993C"
   />
 </svg>
