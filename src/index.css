@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #F5F6F2;
+  --color-surface: #E9EFEA;
+  --color-surface-warm: #E8E6DD;
+  --color-surface-card: #FFFFFF;
+  --color-text: #1B241E;
+  --color-text-muted: #4C5B51;
+  --color-accent: #27993C;
+  --color-accent-hover: #1E7B30;
+  --color-accent-deep: #134720;
+  --color-accent-soft: #E6F5E9;
+  --color-accent-2: #2F92A4;
+  --color-star: #D99B26;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Lato", system-ui, sans-serif;
+
+  --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-2);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: rgba(39, 153, 60, 0.18);
+    color: var(--color-accent-deep);
+  }
+}
+
+/* Textura sutil de grão orgânico em camada fixa (sem impacto em scroll containers) */
+.organic-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Hovers finos apenas em dispositivos com ponteiro real */
+@media (hover: hover) {
+  .hover-lift-title {
+    transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .group:hover .hover-lift-title {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+/* Flutuação suave e pulso cardíaco (lub-dub) da logo no Hero usando apenas transform e opacity */
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(0.5deg);
+  }
+}
+
+@keyframes heartbeat-glow {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.28;
+  }
+  12% {
+    transform: scale(1.13);
+    opacity: 0.62;
+  }
+  24% {
+    transform: scale(0.99);
+    opacity: 0.34;
+  }
+  36% {
+    transform: scale(1.18);
+    opacity: 0.72;
+  }
+  58%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.28;
+  }
+}
+
+@keyframes whatsapp-ring {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 5.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.animate-heartbeat-glow {
+  animation: heartbeat-glow 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-whatsapp-ring {
+  animation: whatsapp-ring 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-gentle,
+  .animate-heartbeat-glow,
+  .animate-whatsapp-ring {
+    animation: none !important;
+  }
+}
